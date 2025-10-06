@@ -1,0 +1,70 @@
+# キャリトレ - セキュリティ設定
+
+# セキュリティヘッダー
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# 設定ファイルへの直接アクセス禁止
+<Files "config.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+<Files "config-sakura-example.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+<Files "database.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+<Files "auth.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+<Files "database.sql">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# includesフォルダへの直接アクセス禁止
+<Directory "includes">
+    Order Allow,Deny
+    Deny from all
+</Directory>
+
+# SQLファイルへのアクセス禁止
+<Files "*.sql">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# READMEファイルへのアクセス禁止（オプション）
+<Files "README.md">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# ログファイルへのアクセス禁止
+<Files "*.log">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# エラーページ設定（オプション）
+# ErrorDocument 404 /error404.php
+# ErrorDocument 500 /error500.php
+
+# HTTPS強制（SSLが利用可能な場合）
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>

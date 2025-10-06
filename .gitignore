@@ -1,0 +1,30 @@
+# 機密情報とローカル設定ファイル
+config/database.php
+.env
+.env.local
+.env.production
+
+# ログファイル
+storage/logs/
+*.log
+
+# キャッシュファイル
+storage/cache/
+storage/sessions/
+
+# アップロードファイル
+storage/uploads/
+
+# OS生成ファイル
+.DS_Store
+Thumbs.db
+
+# エディタファイル
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 一時ファイル
+tmp/
+temp/
